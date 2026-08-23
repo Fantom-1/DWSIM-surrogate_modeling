@@ -1,12 +1,19 @@
 name: dwsim-ml-surrogate
 channels:
   - conda-forge
+  - defaults
 dependencies:
   - python=3.11
-  - numpy=2.2.5
-  - scipy=1.15.3
-  - pandas=2.2.3
+  - numpy=2.4.6
+  - pandas=3.0.5
+  - scikit-learn=1.9.0
+  - matplotlib=3.11.0
+  - joblib=1.5.3
+  - xgboost=3.2.0
   - lxml=5.3.0
+  - ipykernel=7.3.0
+  - jupyterlab=4.6.3
   - pip
   - pip:
+      - scipy==1.17.1
       - pythonnet==3.0.5
