@@ -1,0 +1,65 @@
+{
+    "project": "DWSIM-ML-Surrogate",
+    "stage": "development_model_freeze",
+    "dataset": {
+        "type": "development",
+        "samples": 500,
+        "features": [
+            "input_feed_temperature_C",
+            "input_feed_pressure_bar",
+            "input_feed_benzene_fraction",
+            "input_reflux_ratio",
+            "input_bottoms_rate_kmol_h",
+            "input_num_stages",
+            "input_feed_stage"
+        ],
+        "targets": [
+            "distillate_benzene_purity",
+            "bottoms_benzene_purity",
+            "condenser_duty_kW",
+            "reboiler_duty_kW"
+        ]
+    },
+    "feature_set": {
+        "name": "F0_7",
+        "type": "baseline",
+        "feature_count": 7
+    },
+    "candidate_model_families": [
+        "Ridge",
+        "Random Forest",
+        "XGBoost",
+        "RBF-SVR",
+        "GPR"
+    ],
+    "final_target_specific_models": {
+        "distillate_benzene_purity": "GPR",
+        "bottoms_benzene_purity": "GPR",
+        "condenser_duty_kW": "GPR",
+        "reboiler_duty_kW": "XGB"
+    },
+    "second_best_candidates": {
+        "bottoms_benzene_purity": "SVR",
+        "condenser_duty_kW": "XGB",
+        "distillate_benzene_purity": "SVR",
+        "reboiler_duty_kW": "GPR"
+    },
+    "selection_metric": "OOF RMSE",
+    "cross_validation": {
+        "method": "5-fold KFold",
+        "shuffle": true,
+        "random_state": 42,
+        "fixed_folds": true
+    },
+    "independent_validation": {
+        "points": 125,
+        "generated": false,
+        "executed": false,
+        "used_for_selection": false
+    },
+    "model_freeze": {
+        "status": "FROZEN_FOR_INDEPENDENT_VALIDATION",
+        "selection_based_only_on_development_data": true
+    },
+    "important_constraint": "Independent validation data must not be used for further model selection or tuning."
+}

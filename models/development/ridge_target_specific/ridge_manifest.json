@@ -1,0 +1,59 @@
+{
+    "model_family": "Ridge",
+    "feature_set": "F0_7",
+    "features": [
+        "input_feed_temperature_C",
+        "input_feed_pressure_bar",
+        "input_feed_benzene_fraction",
+        "input_reflux_ratio",
+        "input_bottoms_rate_kmol_h",
+        "input_num_stages",
+        "input_feed_stage"
+    ],
+    "targets": [
+        "distillate_benzene_purity",
+        "bottoms_benzene_purity",
+        "condenser_duty_kW",
+        "reboiler_duty_kW"
+    ],
+    "training_samples": 500,
+    "target_strategy": "target_specific",
+    "preprocessing": {
+        "scaler": "StandardScaler"
+    },
+    "cv": {
+        "method": "KFold",
+        "n_splits": 5,
+        "shuffle": true,
+        "random_state": 42
+    },
+    "hyperparameter_selection": {
+        "method": "GridSearchCV",
+        "metric": "RMSE",
+        "alpha_candidates": [
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+        ]
+    },
+    "best_alpha": {
+        "distillate_benzene_purity": 1.0,
+        "bottoms_benzene_purity": 10.0,
+        "condenser_duty_kW": 0.001,
+        "reboiler_duty_kW": 1.0
+    },
+    "validation_status": {
+        "independent_validation_generated": false,
+        "independent_validation_used": false
+    },
+    "software": {
+        "sklearn_version": "1.9.0",
+        "numpy_version": "2.4.6",
+        "pandas_version": "3.0.5"
+    },
+    "artifact_status": "development_candidate_not_final"
+}

@@ -1,0 +1,98 @@
+{
+    "model_family": "RandomForestRegressor",
+    "feature_set": "F0_7",
+    "features": [
+        "input_feed_temperature_C",
+        "input_feed_pressure_bar",
+        "input_feed_benzene_fraction",
+        "input_reflux_ratio",
+        "input_bottoms_rate_kmol_h",
+        "input_num_stages",
+        "input_feed_stage"
+    ],
+    "targets": [
+        "distillate_benzene_purity",
+        "bottoms_benzene_purity",
+        "condenser_duty_kW",
+        "reboiler_duty_kW"
+    ],
+    "training_samples": 500,
+    "target_strategy": "target_specific",
+    "preprocessing": {
+        "scaler": "None"
+    },
+    "cv": {
+        "method": "KFold",
+        "n_splits": 5,
+        "shuffle": true,
+        "random_state": 42
+    },
+    "hyperparameter_selection": {
+        "method": "GridSearchCV",
+        "metric": "RMSE",
+        "parameter_grid": {
+            "n_estimators": [
+                200,
+                300,
+                500
+            ],
+            "max_depth": [
+                null,
+                10,
+                20
+            ],
+            "min_samples_split": [
+                2,
+                5
+            ],
+            "min_samples_leaf": [
+                1,
+                2
+            ],
+            "max_features": [
+                1.0,
+                "sqrt"
+            ]
+        }
+    },
+    "best_parameters": {
+        "distillate_benzene_purity": {
+            "max_depth": 20,
+            "max_features": 1.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 300
+        },
+        "bottoms_benzene_purity": {
+            "max_depth": null,
+            "max_features": 1.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 500
+        },
+        "condenser_duty_kW": {
+            "max_depth": 10,
+            "max_features": 1.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "n_estimators": 500
+        },
+        "reboiler_duty_kW": {
+            "max_depth": 10,
+            "max_features": 1.0,
+            "min_samples_leaf": 2,
+            "min_samples_split": 2,
+            "n_estimators": 500
+        }
+    },
+    "validation_status": {
+        "independent_validation_generated": false,
+        "independent_validation_used": false
+    },
+    "software": {
+        "sklearn_version": "1.9.0",
+        "numpy_version": "2.4.6",
+        "pandas_version": "3.0.5"
+    },
+    "artifact_status": "development_candidate_not_final"
+}

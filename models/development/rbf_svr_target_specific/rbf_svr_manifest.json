@@ -1,0 +1,82 @@
+{
+    "model_family": "RBF-SVR",
+    "feature_set": "F0_7",
+    "features": [
+        "input_feed_temperature_C",
+        "input_feed_pressure_bar",
+        "input_feed_benzene_fraction",
+        "input_reflux_ratio",
+        "input_bottoms_rate_kmol_h",
+        "input_num_stages",
+        "input_feed_stage"
+    ],
+    "targets": [
+        "distillate_benzene_purity",
+        "bottoms_benzene_purity",
+        "condenser_duty_kW",
+        "reboiler_duty_kW"
+    ],
+    "training_samples": 500,
+    "target_strategy": "target_specific",
+    "pipeline": [
+        "StandardScaler",
+        "SVR(kernel='rbf')"
+    ],
+    "cv": {
+        "method": "KFold",
+        "n_splits": 5,
+        "shuffle": true,
+        "random_state": 42,
+        "fixed_folds": true
+    },
+    "selection_metric": "RMSE",
+    "parameter_grid": {
+        "svr__C": [
+            1,
+            10,
+            100
+        ],
+        "svr__gamma": [
+            "scale",
+            0.01,
+            0.1
+        ],
+        "svr__epsilon": [
+            0.001,
+            0.01,
+            0.05
+        ]
+    },
+    "best_parameters": {
+        "distillate_benzene_purity": {
+            "svr__C": 1,
+            "svr__epsilon": 0.001,
+            "svr__gamma": 0.1
+        },
+        "bottoms_benzene_purity": {
+            "svr__C": 1,
+            "svr__epsilon": 0.001,
+            "svr__gamma": 0.1
+        },
+        "condenser_duty_kW": {
+            "svr__C": 100,
+            "svr__epsilon": 0.05,
+            "svr__gamma": 0.01
+        },
+        "reboiler_duty_kW": {
+            "svr__C": 100,
+            "svr__epsilon": 0.001,
+            "svr__gamma": "scale"
+        }
+    },
+    "validation_status": {
+        "independent_validation_generated": false,
+        "independent_validation_used": false
+    },
+    "artifact_status": "development_candidate_not_final",
+    "software": {
+        "sklearn": "1.9.0",
+        "numpy": "2.4.6",
+        "pandas": "3.0.5"
+    }
+}

@@ -1,0 +1,5 @@
+target,primary_model,second_best_model
+bottoms_benzene_purity,GPR,SVR
+condenser_duty_kW,GPR,XGB
+distillate_benzene_purity,GPR,SVR
+reboiler_duty_kW,XGB,GPR

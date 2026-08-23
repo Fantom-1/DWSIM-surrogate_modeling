@@ -1,0 +1,52 @@
+{
+  "source_dataset": "data\\raw\\development_doe_results.csv",
+  "rows": 500,
+  "clean_artifact": "development_clean.csv",
+  "baseline_artifact": "X_development_baseline.csv",
+  "engineered_artifact": "X_development_engineered.csv",
+  "target_artifact": "y_development.csv",
+  "baseline_features": [
+    "input_feed_temperature_C",
+    "input_feed_pressure_bar",
+    "input_feed_flow_kmol_h",
+    "input_feed_benzene_fraction",
+    "input_feed_toluene_fraction",
+    "input_reflux_ratio",
+    "input_bottoms_rate_kmol_h",
+    "input_num_stages",
+    "input_feed_stage"
+  ],
+  "engineered_features": [
+    "input_feed_temperature_C",
+    "input_feed_pressure_bar",
+    "input_feed_flow_kmol_h",
+    "input_feed_benzene_fraction",
+    "input_feed_toluene_fraction",
+    "input_reflux_ratio",
+    "input_bottoms_rate_kmol_h",
+    "input_num_stages",
+    "input_feed_stage",
+    "feed_benzene_to_toluene_ratio",
+    "reflux_bottoms_interaction",
+    "feed_temperature_pressure_interaction",
+    "reflux_per_stage"
+  ],
+  "targets": [
+    "distillate_benzene_purity",
+    "bottoms_benzene_purity",
+    "condenser_duty_kW",
+    "reboiler_duty_kW"
+  ],
+  "validation_dataset_used": false,
+  "integrity_checks": {
+    "500_rows": true,
+    "unique_run_ids": true,
+    "no_duplicate_rows": true,
+    "no_missing_ml_values": true,
+    "finite_ml_values": true,
+    "all_converged": true,
+    "N_NF_coupling": true,
+    "feed_composition_closure": true
+  },
+  "generated_utc": "2026-08-20T18:00:29.691561+00:00"
+}

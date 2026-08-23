@@ -1,0 +1,5 @@
+model,feature_set,target_strategy,target,MAE,RMSE,R2,NRMSE_range,best_parameters
+Random Forest,F0_7,target_specific,distillate_benzene_purity,0.010930330220133164,0.015494846457874701,0.9816714018014342,0.034279054067932,"{'max_depth': 20, 'max_features': 1.0, 'min_samples_leaf': 1, 'min_samples_split': 2, 'n_estimators': 300}"
+Random Forest,F0_7,target_specific,bottoms_benzene_purity,0.006943505539547741,0.014380953440921758,0.8440473893009577,0.06201267526696653,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 1, 'min_samples_split': 2, 'n_estimators': 500}"
+Random Forest,F0_7,target_specific,condenser_duty_kW,24.799972511836685,31.072766029367155,0.986278965276308,0.025154869199974245,"{'max_depth': 10, 'max_features': 1.0, 'min_samples_leaf': 1, 'min_samples_split': 2, 'n_estimators': 500}"
+Random Forest,F0_7,target_specific,reboiler_duty_kW,87.43119109865886,144.67083967777995,0.8747005230922914,0.06552460127909739,"{'max_depth': 10, 'max_features': 1.0, 'min_samples_leaf': 2, 'min_samples_split': 2, 'n_estimators': 500}"

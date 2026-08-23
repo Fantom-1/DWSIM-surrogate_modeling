@@ -1,0 +1,5 @@
+target,final_model,second_best,development_RMSE,development_R2,independent_validation
+distillate_benzene_purity,GPR,SVR,0.008084079390743,0.9950109732060898,PENDING
+bottoms_benzene_purity,GPR,SVR,0.009053057467548,0.93819724383786,PENDING
+condenser_duty_kW,GPR,XGB,2.0674980453204124,0.999939254061122,PENDING
+reboiler_duty_kW,XGB,GPR,111.6862733035452,0.9253230016123244,PENDING

@@ -1,0 +1,73 @@
+{
+    "model_family": "Gaussian Process Regression",
+    "feature_set": "F0_7",
+    "features": [
+        "input_feed_temperature_C",
+        "input_feed_pressure_bar",
+        "input_feed_benzene_fraction",
+        "input_reflux_ratio",
+        "input_bottoms_rate_kmol_h",
+        "input_num_stages",
+        "input_feed_stage"
+    ],
+    "targets": [
+        "distillate_benzene_purity",
+        "bottoms_benzene_purity",
+        "condenser_duty_kW",
+        "reboiler_duty_kW"
+    ],
+    "training_samples": 500,
+    "target_strategy": "target_specific",
+    "pipeline": [
+        "StandardScaler",
+        "GaussianProcessRegressor"
+    ],
+    "kernel_candidates": [
+        "ConstantKernel * RBF",
+        "ConstantKernel * Matern(nu=1.5)",
+        "ConstantKernel * Matern(nu=2.5)"
+    ],
+    "alpha_candidates": [
+        1e-06,
+        0.0001,
+        0.01
+    ],
+    "cv": {
+        "method": "KFold",
+        "n_splits": 5,
+        "shuffle": true,
+        "random_state": 42,
+        "fixed_folds": true
+    },
+    "selection_metric": "RMSE",
+    "best_parameters": {
+        "distillate_benzene_purity": {
+            "gpr__alpha": 0.0001,
+            "gpr__kernel": "1**2 * Matern(length_scale=1, nu=2.5)"
+        },
+        "bottoms_benzene_purity": {
+            "gpr__alpha": 0.01,
+            "gpr__kernel": "1**2 * Matern(length_scale=1, nu=2.5)"
+        },
+        "condenser_duty_kW": {
+            "gpr__alpha": 1e-06,
+            "gpr__kernel": "1**2 * Matern(length_scale=1, nu=2.5)"
+        },
+        "reboiler_duty_kW": {
+            "gpr__alpha": 0.01,
+            "gpr__kernel": "1**2 * Matern(length_scale=1, nu=1.5)"
+        }
+    },
+    "independent_validation": {
+        "generated": false,
+        "executed": false,
+        "used_for_model_selection": false
+    },
+    "convergence_warning_observed": true,
+    "status": "development candidate; convergence audit completed before final freeze",
+    "software": {
+        "sklearn": "1.9.0",
+        "numpy": "2.4.6",
+        "pandas": "3.0.5"
+    }
+}
