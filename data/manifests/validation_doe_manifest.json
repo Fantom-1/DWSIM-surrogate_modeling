@@ -1,0 +1,25 @@
+{
+    "dataset": "independent_validation",
+    "status": "FROZEN",
+    "n_points": 125,
+    "sobol_seed": 20260818,
+    "sobol_dimensions": 6,
+    "candidate_pool_size": 512,
+    "configuration_counts": {
+        "C01": 21,
+        "C02": 21,
+        "C03": 21,
+        "C04": 21,
+        "C05": 21,
+        "C06": 20
+    },
+    "development_overlap": 0,
+    "validation_duplicates": 0,
+    "constraint_failures": 0,
+    "composition_max_error": 1.1102230246251565e-16,
+    "dwsim_executed": false,
+    "used_for_model_training": false,
+    "used_for_tuning": false,
+    "used_for_model_selection": false,
+    "sha256": "12015c2c26c3989fe20826efbb903bda49f5b24079b2aff4987cb04bf5045680"
+}
